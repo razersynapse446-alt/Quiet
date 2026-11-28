@@ -1,0 +1,57 @@
+plugins {
+    id "fabric-loom" version "1.6-SNAPSHOT"
+    id "maven-publish"
+}
+
+group = "com.fpsboost"
+version = "1.0.0"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url "https://maven.fabricmc.net/" }
+    maven { url "https://maven.neoforged.net/releases" }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.21.11"
+    mappings "net.fabricmc:yarn:1.21.11+build.1:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.16.14"
+    modApi "net.fabricmc:fabric-api:0.116.0+1.21.11"
+    include "net.fabricmc:fabric-api:0.116.0+1.21.11"
+}
+
+loom {
+    mappings = "net.fabricmc:yarn:1.21.11+build.1:v2"
+    accessWidener = file("src/main/resources/fpsboost.accesswidener")
+}
+
+jar {
+    manifest {
+        attributes(
+            "Fabric-Mod-Loader": ">=0.16.14",
+            "Fabric-Mod-ID": "fpsboost",
+            "Fabric-Mod-Name": "FPSBoost",
+            "Fabric-Mod-Version": "${version}",
+            "Fabric-Mod-Authors": "evofo",
+            "Fabric-Mod-Description": "FPS optimization mod for Minecraft",
+            "Fabric-Mod-Contact": "https://github.com/evofo/fpsboost",
+            "Fabric-Mod-EntryPoints": "{\"main\":\"com.fpsboost.FPSBoost\",\"client\":\"com.fpsboost.client.FPSBoostClient\"}",
+            "Mod-Menu-Id": "fpsboost",
+            "Mod-Menu-Name": "FPSBoost",
+            "Mod-Menu-Version": "${version}",
+            "Mod-Menu-Description": "FPS optimization mod for Minecraft",
+            "Mod-Menu-Authors": "evofo"
+        )
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = "UTF-8"
+    options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
+}
